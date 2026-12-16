@@ -1,2 +1,25 @@
-# worre-packages
-Package-manager manifests and installation scripts for worre.dev. Worre application source is not included.
+# Worre packages
+
+[Watch the demo](https://worre.dev/#overview) · [Get the latest Windows installer](https://worre.dev/#download) · [Setup guide](https://worre.dev/docs/)
+
+I built Worre because I kept opening Azure DevOps runs to answer two questions. Which build reached production? Is the build waiting for approval still the one in staging?
+
+Worre shows the recorded deployments and pending approvals in one Windows dashboard. It will always be free for developers.
+
+## Will it work on my project?
+
+On Azure DevOps Services, open **Pipelines > Environments**. Pick an environment and open **Deployments**. Look for a successful deployment from your pipeline. Worre uses records from YAML deployment jobs that target Environments. A stage name alone won’t create one.
+
+Worre runs on Windows 10 and 11 x64. Classic releases and Azure DevOps Server aren’t supported. Choose **Try sample data** for an offline look without signing in.
+
+Before connecting a work account, check that your organisation allows it. Worre can act on your behalf in Azure DevOps, including approving runs if you have that permission. Selecting a project filters the dashboard without narrowing the account’s permissions.
+
+## Check one release with a teammate
+
+Pick an existing release. In Worre, select the same pipeline and environments. Compare the deployed build with the Azure DevOps record. Check any pending approval separately. You don’t need to start a run or approve anything.
+
+[Try it with a teammate](https://worre.dev/docs/guides/try-with-a-teammate/). Did you both find the same build? [Tell me how it went](mailto:info@binair.io?subject=Worre%20release%20check). Please leave out project names, IDs, screenshots and credentials.
+
+## Package contents
+
+This repository contains the [Chocolatey manifest and installation scripts](chocolatey/worre/). The application source is not included. The manifest here can lag behind the published package and the Windows installer. For the latest release, use the Windows download above.
