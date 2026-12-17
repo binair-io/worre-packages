@@ -14,7 +14,9 @@ On Azure DevOps Services, open **Pipelines > Environments**. Pick an environment
 
 Worre runs on Windows 10 and 11 x64. Classic releases and Azure DevOps Server aren’t supported. Choose **Try sample data** for an offline look without signing in.
 
-Before connecting a work account, check that your organisation allows it. Worre can act on your behalf in Azure DevOps, including approving runs if you have that permission. Selecting a project filters the dashboard without narrowing the account’s permissions.
+**Do I need Windows admin rights?** The [Windows installer](https://worre.dev/download/windows) runs under your account and installs to `%LOCALAPPDATA%\Programs\Worre` by default. It doesn’t request administrator rights. On a managed laptop, check that your organisation allows the installation. If it’s blocked, you can [watch the sample release](https://worre.dev/#overview) in your browser.
+
+**Can I connect my work account?** Check with your organisation first. Microsoft sign-in may require separate admin consent. Worre can act on your behalf in Azure DevOps, including approving runs if you have that permission. Selecting a project filters the dashboard without narrowing the account’s permissions.
 
 <details>
 <summary>Which permissions does Worre Desktop request?</summary>
