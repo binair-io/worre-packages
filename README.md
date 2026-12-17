@@ -68,6 +68,8 @@ These links open drafts in your email app. You decide what to send.
 
 ## Check a release in PowerShell
 
+[Did QA and production last succeed on the same run?](compare-deployments.md) Compare two jobs and see whether a newer attempt failed. Includes an offline example for PowerShell 7.
+
 [Which deployment do I mention at handover?](stage-history.md) Try an offline example where the API deployed but the website failed. Then compare one stage with a teammate using the Worre CLI.
 
 ## Package contents
