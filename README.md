@@ -18,7 +18,9 @@ Before connecting a work account, check that your organisation allows it. Worre 
 
 ## Check one release with a teammate
 
-Pick an existing release. In Worre, select the same pipeline and environments. Compare the deployed build with the Azure DevOps record. Check any pending approval separately. You don’t need to start a run or approve anything.
+**Choose pipelines with distinct names for the trial.** If two pipelines have the same name in different folders and share an Environment, use Azure DevOps directly to check the full pipeline path and run number. Handle approvals for those pipelines in Azure DevOps. You can try Worre without approving or cancelling any runs.
+
+**Try two services together.** Pick two pipelines that deploy to QA and production in the same project. Have one person check Azure DevOps and the other use Worre. Can you both tell which builds reached production and which are waiting for approval? If a single job deploys both services together, the deployment record covers that job. Check the release manifest for individual versions.
 
 **Sharing a workspace?** You can each select the same pipeline and environments without exchanging a file. If you prefer to export your layout, open **Workspace**, confirm the project and use **Continue** to visit **Environments** and then **Builds**. Check your selections before choosing **Personalize > Export workspace…**. Skipping those tabs can leave environment columns out of the file or prevent export.
 
