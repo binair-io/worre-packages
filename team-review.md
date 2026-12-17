@@ -47,3 +47,5 @@ Pick a recent run with a YAML deployment job targeting an Environment. One teamm
 If several jobs share that environment, open the individual jobs in Azure DevOps. A single cell in this version can hide a failed job. A rollback outside the pipeline can also change what's running without changing the recorded deployment.
 
 Would you use this at your next handover? If so, [tell me how many teammates would try it and what you'd check next](mailto:info@binair.io?subject=Worre%20team%20trial), or reply in our original conversation. Please leave out project names, credentials, logs and screenshots.
+
+If you're already using GitHub, you can also [share a release check](https://github.com/binair-io/worre-packages/issues/new?template=release-check.yml). Your username and answer will be public. Leave out company details.

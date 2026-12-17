@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **This issue and your GitHub username will be public.** Leave out names, IDs, links, screenshots, logs and credentials. If you prefer, reply privately where we spoke or email info@binair.io.
+        **This issue and your GitHub username will be public.** Leave out company and project names, IDs, links, screenshots, logs and credentials. For private feedback, reply where we spoke or email info@binair.io.
   - type: dropdown
     id: experience
     attributes:
@@ -30,9 +30,22 @@ body:
         - I tried something else
     validations:
       required: true
+  - type: dropdown
+    id: pipeline
+    attributes:
+      label: What does your pipeline use? (optional)
+      options:
+        - Azure DevOps Services with YAML deployment jobs targeting Environments
+        - A different setup
+        - I'm not sure
   - type: input
     id: detail
     attributes:
       label: Anything I can help with?
       description: One sentence is enough. Keep work details private.
       placeholder: I could see the build but couldn't tell which job failed.
+  - type: input
+    id: team
+    attributes:
+      label: Is your team considering Worre? (optional)
+      description: If you can speak for your team, what would you try together next? Keep company details private.
