@@ -82,3 +82,5 @@ Clear the session credential as described in the CLI guide. Worre is always free
 
 [Did you both find the same run?](mailto:info@binair.io?subject=Worre%20stage%20history) A yes or no and what tripped you up is enough. Please keep project names, output, screenshots and credentials private.
 
+[Other ways to give feedback or ask for help](README.md#how-did-the-check-go)
+

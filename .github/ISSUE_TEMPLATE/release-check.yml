@@ -1,0 +1,38 @@
+name: Worre release check
+description: Tell me what matched in Azure DevOps or where you got stuck.
+title: "Worre release check"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue and your GitHub username will be public.** Leave out names, IDs, links, screenshots, logs and credentials. If you prefer, reply privately where we spoke or email info@binair.io.
+  - type: dropdown
+    id: experience
+    attributes:
+      label: What did you try?
+      options:
+        - I got stuck before I could check a release
+        - I tried sample data or a lab
+        - I used Worre on a real Azure DevOps Services project for the first time
+        - I used Worre again on a real Azure DevOps Services project
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: How did it go?
+      options:
+        - Setup or sign-in stopped me
+        - I couldn't find the pipeline or environment
+        - The build and approval status matched Azure DevOps
+        - The build matched and there was no approval to check
+        - The build or approval status looked different
+        - I tried something else
+    validations:
+      required: true
+  - type: input
+    id: detail
+    attributes:
+      label: Anything I can help with?
+      description: One sentence is enough. Keep work details private.
+      placeholder: I could see the build but couldn't tell which job failed.

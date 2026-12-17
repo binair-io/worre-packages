@@ -79,4 +79,4 @@ If the history is empty, check the project, your access and the job’s target f
 
 **Trying it with a teammate?** Have one person start in Azure DevOps and the other in Worre. Did you pick the same run? [Tell me how it went](mailto:info@binair.io?subject=Worre%20deployment%20check) or reply to the person who shared this guide. If you had to open another screen, which one was it? Leave out names, IDs, logs and screenshots.
 
-[Check sign-in permissions and workspace setup](README.md#will-it-work-on-my-project) · [Watch the sample demo](https://worre.dev/#overview)
+[Check sign-in permissions and workspace setup](README.md#will-it-work-on-my-project) · [Watch the sample demo](https://worre.dev/#overview) · [Give feedback on GitHub or by email](README.md#how-did-the-check-go)

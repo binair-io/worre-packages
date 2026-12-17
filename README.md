@@ -58,6 +58,8 @@ Review the JSON before sharing it inside your team. It includes organisation and
 
 If I sent you Worre, you can reply where we spoke. A sentence or two is enough. Please leave out names, IDs, logs, screenshots and credentials.
 
+Prefer GitHub? [Share a release check or a setup problem](https://github.com/binair-io/worre-packages/issues/new?template=release-check.yml). Your answer and username will be public. For private feedback, use the email links below.
+
 - [Tell me how it went](mailto:info@binair.io?subject=Worre%20release%20check&body=Was%20this%20a%20real%20project%2C%20a%20lab%20or%20sample%20data%3F%0D%0AWas%20it%20your%20first%20check%20with%20Worre%20or%20had%20you%20used%20it%20before%3F%0D%0AWhat%20matched%20or%20differed%3F%0D%0A). Was it a real project, a lab or sample data? Was this your first check or a repeat? What matched or differed?
 - [Get help with setup](mailto:info@binair.io?subject=Worre%20setup%20help&body=Which%20step%20stopped%20you%3F%0D%0AWhat%20did%20you%20expect%20to%20see%3F%0D%0A). Where did you get stuck?
 - [Try it with your team](mailto:info@binair.io?subject=Worre%20team%20evaluation&body=How%20many%20people%20would%20try%20it%3F%0D%0AWhat%20would%20you%20like%20to%20check%20next%3F%0D%0A). How many people would try it, and what would you like to check next?
