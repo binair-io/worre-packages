@@ -16,6 +16,15 @@ Worre runs on Windows 10 and 11 x64. Classic releases and Azure DevOps Server ar
 
 Before connecting a work account, check that your organisation allows it. Worre can act on your behalf in Azure DevOps, including approving runs if you have that permission. Selecting a project filters the dashboard without narrowing the account’s permissions.
 
+<details>
+<summary>Which permissions does Worre Desktop request?</summary>
+
+Worre requests `499b84ac-1321-427f-aa17-267ca6975798/.default`. The app has one delegated Azure DevOps permission, `user_impersonation`. That means Worre can use the Azure DevOps APIs with your account’s rights, including writes. Microsoft’s sign-in library also requests `openid` and `profile` for sign-in and `offline_access` to refresh tokens.
+
+For a limited trial, use an approved account with read access to just the project you want to check. First make sure that account can see the run and its deployment under **Pipelines > Environments**. Compare an existing deployment in Worre. You don’t need to start or approve a run. If a check is missing, verify what the same account can see in Azure DevOps before requesting more access.
+
+</details>
+
 ## Check one release with a teammate
 
 **Choose pipelines with distinct names for the trial.** If two pipelines have the same name in different folders and share an Environment, use Azure DevOps directly to check the full pipeline path and run number. Handle approvals for those pipelines in Azure DevOps. You can try Worre without approving or cancelling any runs.
