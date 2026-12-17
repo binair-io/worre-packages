@@ -20,6 +20,8 @@ Worre runs on Windows 10 and 11 x64. Classic releases and Azure DevOps Server ar
 
 **Can I connect my work account?** Check with your organisation first. Microsoft sign-in may require separate admin consent. Worre can act on your behalf in Azure DevOps, including approving runs if you have that permission. Selecting a project filters the dashboard without narrowing the account’s permissions.
 
+**Do I need a personal access token (PAT)?** No. You can sign in with Microsoft. If your organisation allows it, **Connect with PAT** is another option. When you choose **Open my dashboard**, Worre encrypts the PAT using Windows DPAPI for your Windows account and saves it locally. **Sign out** removes that local copy. To invalidate the token itself, [revoke it in Azure DevOps](https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops#revoke-a-pat). Never send a token with feedback.
+
 <details>
 <summary>Which permissions does Worre Desktop request?</summary>
 
