@@ -22,6 +22,10 @@ Pick an existing release. In Worre, select the same pipeline and environments. C
 
 [Try it with a teammate](https://worre.dev/docs/guides/try-with-a-teammate/). Did you both find the same build? [Tell me how it went](mailto:info@binair.io?subject=Worre%20release%20check). Please leave out project names, IDs, screenshots and credentials.
 
+## Check a release in PowerShell
+
+[Which deployment do I mention at handover?](stage-history.md) Try an offline example where the API deployed but the website failed. Then compare one stage with a teammate using the Worre CLI.
+
 ## Package contents
 
 This repository contains the [Chocolatey manifest and installation scripts](chocolatey/worre/). The application source is not included. The manifest here can lag behind the published package and the Windows installer. For the latest release, use the Windows download above.

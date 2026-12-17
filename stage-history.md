@@ -1,0 +1,82 @@
+# Which deployment do I mention at handover?
+
+Run 104 deployed the API but failed on the website. Run 103 was the last successful website deployment. If you only look at the latest success for the whole environment, you can miss that difference.
+
+## Try it offline
+
+Paste this into PowerShell 7. The three records below are examples from one Environment. You don't need an Azure account or Worre for this part.
+
+```powershell
+$history = @'
+[
+  {"id":41,"definition":{"id":7,"name":"Orders"},"stageName":"Web","owner":{"id":103},"finishTime":"2026-12-01T09:00:00Z","result":"succeeded"},
+  {"id":42,"definition":{"id":7,"name":"Orders"},"stageName":"API","owner":{"id":104},"finishTime":"2026-12-01T10:00:00Z","result":"succeeded"},
+  {"id":43,"definition":{"id":7,"name":"Orders"},"stageName":"Web","owner":{"id":104},"finishTime":"2026-12-01T10:05:00Z","result":"failed"}
+]
+'@ | ConvertFrom-Json
+```
+
+Group finished records by pipeline ID and stage. Sort by finish time, using the record ID to break ties.
+
+```powershell
+function Get-WorreStageHistory {
+    param([Parameter(Mandatory)][AllowEmptyCollection()][object[]]$Records)
+
+    $finished = foreach ($record in $Records) {
+        if (-not $record.finishTime) { continue }
+        if (-not $record.definition.id -or -not $record.stageName -or
+            -not $record.owner.id -or -not $record.result -or -not $record.id) {
+            throw 'Incomplete deployment record. Check the original history.'
+        }
+        [pscustomobject]@{
+            PipelineId = $record.definition.id
+            Pipeline = $record.definition.name
+            Stage = $record.stageName
+            Run = $record.owner.id
+            Result = $record.result
+            Finished = [datetimeoffset]$record.finishTime
+            RecordId = [long]$record.id
+        }
+    }
+    foreach ($group in ($finished | Sort-Object PipelineId, Stage | Group-Object PipelineId, Stage)) {
+        $sorted = $group.Group | Sort-Object Finished, RecordId -Descending
+        $latest = $sorted | Select-Object -First 1
+        $ok = $sorted | Where-Object Result -eq 'succeeded' | Select-Object -First 1
+        [pscustomobject]@{
+            PipelineId = $latest.PipelineId
+            Pipeline = $latest.Pipeline
+            Stage = $latest.Stage
+            LastFinished = $latest.Run
+            Result = $latest.Result
+            LastSuccess = if ($ok) { $ok.Run }
+        }
+    }
+}
+
+Get-WorreStageHistory -Records $history
+```
+
+| PipelineId | Pipeline | Stage | LastFinished | Result | LastSuccess |
+|---|---|---|---|---|---|
+| 7 | Orders | API | 104 | succeeded | 104 |
+| 7 | Orders | Web | 104 | failed | 103 |
+
+These numbers are run IDs. A blank LastSuccess means no record in that group had the result `succeeded`. A deployment result only describes that record. Check the full run and the service itself before assuming what's live, especially after a partial failure or when several jobs share a stage.
+
+## Compare one release with a teammate
+
+On Azure DevOps Services, open **Pipelines > Environments**, choose an environment used by your YAML deployment jobs, then open **Deployments**. Pick one pipeline and stage. Have one person find its last successful deployment in the portal and the other use the report.
+
+On Windows, follow the [Worre CLI setup](https://worre.dev/docs/cli/) if your organisation allows it. Keep the function above in the same PowerShell session. Replace the example organisation, project and numeric Environment ID below. The command only reads deployment history. It won't start or approve a release.
+
+```powershell
+$json = worre-cli deployments my-org 'My Project' 42
+if ($LASTEXITCODE -ne 0) { throw 'Could not load deployment history.' }
+$records = ConvertFrom-Json -InputObject ($json -join [Environment]::NewLine) -NoEnumerate
+Get-WorreStageHistory -Records $records
+```
+
+Clear the session credential as described in the CLI guide. Worre is always free for developers.
+
+[Did you both find the same run?](mailto:info@binair.io?subject=Worre%20stage%20history) A yes or no and what tripped you up is enough. Please keep project names, output, screenshots and credentials private.
+
