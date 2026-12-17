@@ -42,6 +42,8 @@ Before connecting a work project, check that your team allows local storage of t
 
 ## Check one release with a teammate
 
+[Need IT approval first?](team-review.md) Check the Windows installer signature, account permissions, local data and update behaviour before connecting a work project.
+
 **Choose pipelines with distinct names for the trial.** If two pipelines have the same name in different folders and share an Environment, use Azure DevOps directly to check the full pipeline path and run number. Handle approvals for those pipelines in Azure DevOps. You can try Worre without approving or cancelling any runs.
 
 **Try two services together.** Pick two pipelines that deploy to QA and production in the same project. Have one person check Azure DevOps and the other use Worre. Can you both tell which builds reached production and which are waiting for approval? If a single job deploys both services together, the deployment record covers that job. Check the release manifest for individual versions.
