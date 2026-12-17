@@ -31,6 +31,15 @@ For a limited trial, use an approved account with read access to just the projec
 
 </details>
 
+<details>
+<summary>What stays on the PC after sign-out?</summary>
+
+Worre Desktop 0.9.2579 keeps workspace settings and deployment history under `%LOCALAPPDATA%\Worre`. Sign-out leaves those files in place. The deployment cache is readable JSON. It can include project names, build titles, deployment results and approvers’ display names. An Environment shared by several pipelines can contribute records from pipelines you didn’t select for the dashboard.
+
+Before connecting a work project, check that your team allows local storage of that information. Use your own Windows profile. If local storage isn’t allowed, use the [sample video](https://worre.dev/#overview) and leave the project disconnected. Please don’t send cache files with feedback.
+
+</details>
+
 ## Check one release with a teammate
 
 **Choose pipelines with distinct names for the trial.** If two pipelines have the same name in different folders and share an Environment, use Azure DevOps directly to check the full pipeline path and run number. Handle approvals for those pipelines in Azure DevOps. You can try Worre without approving or cancelling any runs.
