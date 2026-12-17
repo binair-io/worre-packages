@@ -9,14 +9,14 @@ Paste this into PowerShell 7. The three records below are examples from one Envi
 ```powershell
 $history = @'
 [
-  {"id":41,"definition":{"id":7,"name":"Orders"},"stageName":"Web","owner":{"id":103},"finishTime":"2026-12-01T09:00:00Z","result":"succeeded"},
-  {"id":42,"definition":{"id":7,"name":"Orders"},"stageName":"API","owner":{"id":104},"finishTime":"2026-12-01T10:00:00Z","result":"succeeded"},
-  {"id":43,"definition":{"id":7,"name":"Orders"},"stageName":"Web","owner":{"id":104},"finishTime":"2026-12-01T10:05:00Z","result":"failed"}
+  {"id":41,"definition":{"id":7,"name":"Orders"},"stageName":"Deploy","jobName":"Web","owner":{"id":103},"finishTime":"2026-12-01T09:00:00Z","result":"succeeded"},
+  {"id":42,"definition":{"id":7,"name":"Orders"},"stageName":"Deploy","jobName":"API","owner":{"id":104},"finishTime":"2026-12-01T10:00:00Z","result":"succeeded"},
+  {"id":43,"definition":{"id":7,"name":"Orders"},"stageName":"Deploy","jobName":"Web","owner":{"id":104},"finishTime":"2026-12-01T10:05:00Z","result":"failed"}
 ]
 '@ | ConvertFrom-Json
 ```
 
-Group finished records by pipeline ID and stage. Sort by finish time, using the record ID to break ties.
+Group finished records by pipeline ID, stage and job. The API and website share a stage here. Grouping by stage alone would hide the website's last successful deployment. Sort by finish time, using the record ID to break ties.
 
 ```powershell
 function Get-WorreStageHistory {
@@ -24,7 +24,7 @@ function Get-WorreStageHistory {
 
     $finished = foreach ($record in $Records) {
         if (-not $record.finishTime) { continue }
-        if (-not $record.definition.id -or -not $record.stageName -or
+        if (-not $record.definition.id -or -not $record.stageName -or -not $record.jobName -or
             -not $record.owner.id -or -not $record.result -or -not $record.id) {
             throw 'Incomplete deployment record. Check the original history.'
         }
@@ -32,13 +32,14 @@ function Get-WorreStageHistory {
             PipelineId = $record.definition.id
             Pipeline = $record.definition.name
             Stage = $record.stageName
+            Job = $record.jobName
             Run = $record.owner.id
             Result = $record.result
             Finished = [datetimeoffset]$record.finishTime
             RecordId = [long]$record.id
         }
     }
-    foreach ($group in ($finished | Sort-Object PipelineId, Stage | Group-Object PipelineId, Stage)) {
+    foreach ($group in ($finished | Sort-Object PipelineId, Stage, Job | Group-Object PipelineId, Stage, Job)) {
         $sorted = $group.Group | Sort-Object Finished, RecordId -Descending
         $latest = $sorted | Select-Object -First 1
         $ok = $sorted | Where-Object Result -eq 'succeeded' | Select-Object -First 1
@@ -46,6 +47,7 @@ function Get-WorreStageHistory {
             PipelineId = $latest.PipelineId
             Pipeline = $latest.Pipeline
             Stage = $latest.Stage
+            Job = $latest.Job
             LastFinished = $latest.Run
             Result = $latest.Result
             LastSuccess = if ($ok) { $ok.Run }
@@ -56,16 +58,16 @@ function Get-WorreStageHistory {
 Get-WorreStageHistory -Records $history
 ```
 
-| PipelineId | Pipeline | Stage | LastFinished | Result | LastSuccess |
-|---|---|---|---|---|---|
-| 7 | Orders | API | 104 | succeeded | 104 |
-| 7 | Orders | Web | 104 | failed | 103 |
+| PipelineId | Pipeline | Stage | Job | LastFinished | Result | LastSuccess |
+|---|---|---|---|---|---|---|
+| 7 | Orders | Deploy | API | 104 | succeeded | 104 |
+| 7 | Orders | Deploy | Web | 104 | failed | 103 |
 
-These numbers are run IDs. A blank LastSuccess means no record in that group had the result `succeeded`. A deployment result only describes that record. Check the full run and the service itself before assuming what's live, especially after a partial failure or when several jobs share a stage.
+These numbers are run IDs. A blank LastSuccess means no record in that group had the result `succeeded`. A deployment result only describes that record. Check the full run and the service itself before assuming what's live, especially after a partial failure. If a finished record lacks a stage or job name, the script stops to avoid combining unrelated deployments. [Azure DevOps deployment record fields](https://learn.microsoft.com/en-us/rest/api/azure/devops/environments/environmentdeploymentrecords/list?view=azure-devops-rest-7.2)
 
 ## Compare one release with a teammate
 
-On Azure DevOps Services, open **Pipelines > Environments**, choose an environment used by your YAML deployment jobs, then open **Deployments**. Pick one pipeline and stage. Have one person find its last successful deployment in the portal and the other use the report.
+On Azure DevOps Services, open **Pipelines > Environments**, choose an environment used by your YAML deployment jobs, then open **Deployments**. Pick one deployment job in a specific pipeline and stage. Have one person find its last successful deployment in the portal and the other use the report.
 
 On Windows, follow the [Worre CLI setup](https://worre.dev/docs/cli/) if your organisation allows it. Keep the function above in the same PowerShell session. Replace the example organisation, project and numeric Environment ID below. The command only reads deployment history. It won't start or approve a release.
 
