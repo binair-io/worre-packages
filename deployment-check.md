@@ -56,6 +56,15 @@ jobs:
 
 Azure DevOps evaluates [resource checks before a stage starts](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals?view=azure-devops). The echo step doesn’t create an approval. A job can also [target a resource within an Environment](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/environments?view=azure-devops) using `environment.name` and `resourceName`.
 
+## The run is waiting. Why is there no orange icon?
+
+Open the run in Azure DevOps and check where it paused.
+
+* **Before the stage starts.** Worre looks for pending approval checkpoints on the run. Check the build row as well as the Environment cell. If you can’t see an expected approval, check the selected pipeline and your access in Azure DevOps.
+* **Inside a job.** A [ManualValidation task](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/manual-validation-v0?view=azure-pipelines) pauses the run inside a stage. Worre doesn’t treat that task as an approval checkpoint. Open the task in Azure DevOps to see the instructions.
+
+For example, a pipeline might pause for manual validation before a separate job publishes a NuGet package. While it waits, the Environment can still show the previous publish. A missing orange icon alone can’t tell you whether the run needs attention.
+
 ## Compare one run
 
 If the Environment records the job you care about, [check sign-in permissions](README.md#will-it-work-on-my-project) first. If your organisation allows it, [install Worre on Windows](https://worre.dev/download/windows). Pick the same project, Environment and pipeline. Compare the latest recorded run and its status with Azure DevOps. A newer build can exist without having reached that Environment.
