@@ -4,6 +4,8 @@ Set-StrictMode -Version Latest
 $scriptPath = Join-Path $PSScriptRoot '../Compare-WorreDeployment.ps1'
 function New-Record($run, $time, $result = 'succeeded', $stage = 'Ship', $job = 'Publish', $pipeline = 7) {
     [pscustomobject]@{
+        scopeId = '11111111-1111-1111-1111-111111111111'
+        environmentId = if ($stage -eq 'Test') { 12 } else { 34 }
         definition = @{ id = $pipeline }
         owner = @{ id = $run }
         stageName = $stage
@@ -55,3 +57,28 @@ foreach ($case in $cases.Keys) {
     catch { $caught = $_.Exception.Message.StartsWith($case) }
     Assert-Check $caught $case
 }
+
+function Assert-SourceError($records, $expected) {
+    $caught = $false
+    try { & $scriptPath @params -ProdRecords $records | Out-Null }
+    catch { $caught = $_.Exception.Message.StartsWith($expected) }
+    Assert-Check $caught $expected
+}
+$bad = New-Record 201 '2026-01-03T11:00:00+01:00'
+$bad.environmentId = 12
+Assert-SourceError @($bad) 'QA and production refer to the same Environment'
+Assert-SourceError @($first, $bad) 'Each input must contain records'
+$bad.environmentId = 34
+$bad.scopeId = '22222222-2222-2222-2222-222222222222'
+Assert-SourceError @($bad) 'QA and production must belong to the same project'
+Assert-SourceError @($first, $bad) 'Each input must contain records'
+$bad.scopeId = $null
+Assert-SourceError @($bad) 'Cannot verify'
+$bad.scopeId = $first.scopeId
+$bad.environmentId = 0
+Assert-SourceError @($bad) 'Cannot verify'
+$bad.PSObject.Properties.Remove('environmentId')
+Assert-SourceError @($bad) 'Cannot verify'
+$open.PSObject.Properties.Remove('finishTime')
+$r = & $scriptPath @params -ProdRecords @($open)
+Assert-Check ($r.ProdUnfinished -eq 1 -and $r.Comparison -eq 'Unknown') 'unfinished record without finishTime'

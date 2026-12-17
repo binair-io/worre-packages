@@ -11,11 +11,11 @@ The script is free for developers. It takes two arrays of records in memory. It 
 Review the script and save it under its original name. Open PowerShell 7 in that folder. Follow your organisation's script policy. You can try this example without Worre or an Azure account.
 
 ```powershell
-$qa = '[{"definition":{"id":7},"owner":{"id":42},"stageName":"Test","jobName":"PushQA","finishTime":"2026-12-01T10:00:00Z","result":"succeeded"}]' | ConvertFrom-Json -NoEnumerate
+$qa = '[{"scopeId":"11111111-1111-1111-1111-111111111111","environmentId":12,"definition":{"id":7},"owner":{"id":42},"stageName":"Test","jobName":"PushQA","finishTime":"2026-12-01T10:00:00Z","result":"succeeded"}]' | ConvertFrom-Json -NoEnumerate
 $prod = @'
 [
-  {"definition":{"id":7},"owner":{"id":42},"stageName":"Release","jobName":"PushProd","finishTime":"2026-12-01T11:00:00Z","result":"succeeded"},
-  {"definition":{"id":7},"owner":{"id":43},"stageName":"Release","jobName":"PushProd","finishTime":"2026-12-01T12:00:00Z","result":"failed"}
+  {"scopeId":"11111111-1111-1111-1111-111111111111","environmentId":34,"definition":{"id":7},"owner":{"id":42},"stageName":"Release","jobName":"PushProd","finishTime":"2026-12-01T11:00:00Z","result":"succeeded"},
+  {"scopeId":"11111111-1111-1111-1111-111111111111","environmentId":34,"definition":{"id":7},"owner":{"id":43},"stageName":"Release","jobName":"PushProd","finishTime":"2026-12-01T12:00:00Z","result":"failed"}
 ]
 '@ | ConvertFrom-Json -NoEnumerate
 $jobs = @{
@@ -53,7 +53,7 @@ Clear the session credential as described in the CLI guide. Compare both jobs wi
 - **Different runs** means the two last successes differ. A rollback can put an older run back in production.
 - **Unknown** means at least one side has no matching success in the records supplied. Check the stage, job and available history.
 
-Use records from the same project and pipeline. The script can't verify their origin or detect missing pages. It counts only `succeeded` as a success. If finish times tie for the latest attempt or latest success, check the runs manually.
+Use records from the same project and pipeline. The script checks that the project IDs (`scopeId`) match and that the two Environment IDs (`environmentId`) differ. If either ID is missing from a record, it stops. It cannot check whether you picked the intended environments or retrieved every page. It counts only `succeeded` as a success. If finish times tie for the latest attempt or latest success, check the runs manually.
 
 [View the offline tests](tests/Compare-WorreDeployment.Tests.ps1) · [Check the Azure DevOps record format](https://learn.microsoft.com/en-us/rest/api/azure/devops/environments/environmentdeploymentrecords/list?view=azure-devops-rest-7.2)
 

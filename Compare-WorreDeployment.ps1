@@ -13,7 +13,44 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
+function Get-RecordSource($Rows) {
+    # Optional fields omitted from JSON should follow the same checks as nulls.
+    Set-StrictMode -Version 1.0
+    $source = $null
+    foreach ($row in $Rows) {
+        $project = [guid]::Empty
+        $environment = 0
+        if (!$row -or ![guid]::TryParse([string]$row.scopeId, [ref]$project) -or
+            $project -eq [guid]::Empty -or
+            ![int]::TryParse([string]$row.environmentId, [ref]$environment) -or
+            $environment -le 0) {
+            throw 'Cannot verify the project and Environment IDs. Use complete deployment records.'
+        }
+        if (!$source) {
+            $source = [pscustomobject]@{
+                Project = $project
+                Environment = $environment
+            }
+        } elseif ($source.Project -ne $project -or $source.Environment -ne $environment) {
+            throw 'Each input must contain records from only one project and Environment.'
+        }
+    }
+    $source
+}
+
+$qaSource = Get-RecordSource $QaRecords
+$prodSource = Get-RecordSource $ProdRecords
+if ($qaSource -and $prodSource) {
+    if ($qaSource.Project -ne $prodSource.Project) {
+        throw 'QA and production must belong to the same project.'
+    }
+    if ($qaSource.Environment -eq $prodSource.Environment) {
+        throw 'QA and production refer to the same Environment. Check the two Environment IDs.'
+    }
+}
+
 function Get-JobSummary($Rows, $Stage, $Job) {
+    Set-StrictMode -Version 1.0
     $pending = 0
     $finished = foreach ($row in $Rows) {
         if (-not $row.definition.id) { throw 'Expected an array of deployment records with pipeline IDs.' }
