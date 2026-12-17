@@ -10,6 +10,8 @@ Worre shows the recorded deployments and pending approvals in one Windows dashbo
 
 On Azure DevOps Services, open **Pipelines > Environments**. Pick an environment and open **Deployments**. Look for a successful deployment from your pipeline. Worre uses records from YAML deployment jobs that target Environments. A stage name alone won’t create one.
 
+[Is this the job that shipped the change?](deployment-check.md) Compare an AKS rollout, a Terraform plan and an approval-only job before installing anything.
+
 **Check what the job does.** Open the run and look at the steps under `deployment:`. If that job only records an approval and a separate job ships the app, the Environment record alone can’t tell you which version is live. Check the deployment step and the running version before using that build number for a handover.
 
 Worre runs on Windows 10 and 11 x64. Classic releases and Azure DevOps Server aren’t supported. Choose **Try sample data** for an offline look without signing in.
