@@ -16,6 +16,12 @@ You can check with a release you already ran. You don’t need to install Worre,
 | Ran a checkpoint after approval, then a different job shipped the app | Which run reached the checkpoint. Check the shipping job separately. |
 | Still waiting for approval | The stage might not have started. Keep the waiting run separate from the last completed deployment. |
 
+## Why do the build numbers differ?
+
+Suppose your build pipeline produces package **418**. A separate deployment pipeline ships it to QA in run **72** and to production in run **75**. Worre shows **72** and **75** in that deployment pipeline’s row. Both runs could have shipped the same package.
+
+Open each deployment run in Azure DevOps. If the pipeline uses [pipeline resources](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/resources?view=azure-devops#traceability), check which source run and artifact it consumed. Then check the deploy step to see which package or image it actually used. For a handover, record both numbers, for example “Production deploy 75 used app build 418.”
+
 ## Two jobs that look similar
 
 These are excerpts to recognise in your own pipeline. The task inputs and other steps are omitted.
