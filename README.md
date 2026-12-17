@@ -20,6 +20,10 @@ Before connecting a work account, check that your organisation allows it. Worre 
 
 Pick an existing release. In Worre, select the same pipeline and environments. Compare the deployed build with the Azure DevOps record. Check any pending approval separately. You don’t need to start a run or approve anything.
 
+**Sharing a workspace?** You can each select the same pipeline and environments without exchanging a file. If you prefer to export your layout, open **Workspace**, confirm the project and use **Continue** to visit **Environments** and then **Builds**. Check your selections before choosing **Personalize > Export workspace…**. Skipping those tabs can leave environment columns out of the file or prevent export.
+
+Review the JSON before sharing it inside your team. It includes organisation and project details, pipeline and environment names and IDs, and preferences. Your teammate still needs their own access.
+
 [Try it with a teammate](https://worre.dev/docs/guides/try-with-a-teammate/). Did you both find the same build? [Tell me how it went](mailto:info@binair.io?subject=Worre%20release%20check). Please leave out project names, IDs, screenshots and credentials.
 
 ## Check a release in PowerShell
