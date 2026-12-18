@@ -65,6 +65,24 @@ Get-WorreStageHistory -Records $history
 
 These numbers are run IDs. A blank LastSuccess means no record in that group had the result `succeeded`. A deployment result only describes that record. Check the full run and the service itself before assuming what's live, especially after a partial failure. If a finished record lacks a stage or job name, the script stops to avoid combining unrelated deployments. [Azure DevOps deployment record fields](https://learn.microsoft.com/en-us/rest/api/azure/devops/environments/environmentdeploymentrecords/list?view=azure-devops-rest-7.2)
 
+## Check Terraform Plan and Apply separately
+
+Keep the function above in your PowerShell session. Here are two sample records from one Environment. The jobs share a stage and use different job names.
+
+```powershell
+$terraform = @'
+[
+  {"id":1,"definition":{"id":7,"name":"Infrastructure"},"stageName":"Release","jobName":"Apply","owner":{"id":41},"finishTime":"2026-12-01T10:00:00Z","result":"succeeded"},
+  {"id":2,"definition":{"id":7,"name":"Infrastructure"},"stageName":"Release","jobName":"Plan","owner":{"id":42},"finishTime":"2026-12-02T10:00:00Z","result":"succeeded"}
+]
+'@ | ConvertFrom-Json
+Get-WorreStageHistory -Records $terraform
+```
+
+Plan last succeeded on run **42**. Apply last succeeded on **41**. There’s no finished Apply record for run 42 in this sample. Open that run to check whether Apply is waiting, skipped, running or recorded elsewhere.
+
+If Apply later fails on run 42, its row will show **LastFinished 42**, **Result failed** and **LastSuccess 41**. Check the Apply log for partial changes. If Apply succeeds, check what actually changed before handing over.
+
 ## Compare one release with a teammate
 
 On Azure DevOps Services, open **Pipelines > Environments**, choose an environment used by your YAML deployment jobs, then open **Deployments**. Pick one deployment job in a specific pipeline and stage. Have one person find its last successful deployment in the portal and the other use the report.

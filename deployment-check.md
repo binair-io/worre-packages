@@ -16,6 +16,14 @@ You can check with a release you already ran. You don’t need to install Worre,
 | Ran a checkpoint after approval, then a different job shipped the app | Which run reached the checkpoint. Check the shipping job separately. |
 | Still waiting for approval | The stage might not have started. Keep the waiting run separate from the last completed deployment. |
 
+## Did Terraform Apply run?
+
+Suppose run 41 applied a change. Run 42 finished Plan successfully in the same Environment. Worre Desktop 0.9.2579 can show **42 Done** whether run 42 stopped after Plan or went on to complete Apply. I reproduced both cases with sample deployment records.
+
+Open run 42 and check the Apply job and its steps. If it never started, check the last successful Apply separately. A failed Apply can leave partial changes. Even a successful Apply can report no changes.
+
+If both jobs target the Environment, [compare Plan and Apply by job](stage-history.md#check-terraform-plan-and-apply-separately) using the history you already have.
+
 ## Why do the build numbers differ?
 
 Suppose your build pipeline produces package **418**. A separate deployment pipeline ships it to QA in run **72** and to production in run **75**. Worre shows **72** and **75** in that deployment pipeline’s row. Both runs could have shipped the same package.
