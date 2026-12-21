@@ -9,8 +9,9 @@ body:
   - type: dropdown
     id: experience
     attributes:
-      label: What did you try?
+      label: Where are you with Worre?
       options:
+        - I will try Worre on a real Azure DevOps Services project
         - I got stuck before I could check a release
         - I tried sample data or a lab
         - I used Worre on a real Azure DevOps Services project for the first time
@@ -20,8 +21,9 @@ body:
   - type: dropdown
     id: result
     attributes:
-      label: How did it go?
+      label: What happened?
       options:
+        - I have not tried it yet
         - Setup or sign-in stopped me
         - I couldn't find the pipeline or environment
         - The build and approval status matched Azure DevOps
