@@ -28,6 +28,7 @@ body:
         - I couldn't find the pipeline or environment
         - The build and approval status matched Azure DevOps
         - The build matched and there was no approval to check
+        - The build matched but the deployment result looked different
         - The build or approval status looked different
         - I tried something else
     validations:
@@ -45,7 +46,7 @@ body:
     attributes:
       label: Anything I can help with?
       description: One sentence is enough. Keep work details private.
-      placeholder: I could see the build but couldn't tell which job failed.
+      placeholder: The environment cell said Done. The deployment job for that run failed.
   - type: input
     id: team
     attributes:
