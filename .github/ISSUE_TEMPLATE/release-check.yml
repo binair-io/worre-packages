@@ -11,7 +11,7 @@ body:
     attributes:
       label: Where are you with Worre?
       options:
-        - I will try Worre on a real Azure DevOps Services project
+        - I will check a real deployment under Pipelines > Environments in Azure DevOps Services
         - I got stuck before I could check a release
         - I tried sample data or a lab
         - I used Worre on a real Azure DevOps Services project for the first time
@@ -42,6 +42,7 @@ body:
     id: pipeline
     attributes:
       label: What does your pipeline use? (optional)
+      description: If you can, check the YAML for a deployment job with an environment before choosing.
       options:
         - Azure DevOps Services with YAML deployment jobs targeting Environments
         - A different setup
