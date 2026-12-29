@@ -54,7 +54,7 @@ Before connecting a work project, check that your team allows local storage of t
 
 Review the JSON before sharing it inside your team. It includes organisation and project details, pipeline and environment names and IDs, and preferences. Your teammate still needs their own access.
 
-[Follow the setup steps with a teammate](https://worre.dev/docs/guides/try-with-a-teammate/).
+[Share a workspace on Windows](https://worre.dev/docs/guides/try-with-a-teammate/). On Ubuntu 24.04 or Debian 12 x64, [install the CLI](https://worre.dev/docs/cli/#install-on-ubuntu-or-debian) and run `worre-cli` to connect your project. Pick the same pipeline and Environment as your teammate and compare the build number from your last deployment.
 
 ## How did the check go?
 
