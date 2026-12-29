@@ -1,6 +1,6 @@
 # Before you connect a work project
 
-The installer check below covers **Worre Desktop 0.9.3129** on Windows x64. The account, storage and network review below was written for 0.9.2579. For current access guidance, see [permissions and view-only access](https://worre.dev/docs/). I wrote it for the developer and IT reviewer deciding whether to try Worre on an existing Azure DevOps Services release. It describes the installer and release code. It isn't an independent security audit.
+The installer check below covers **Worre Desktop 0.9.3129** on Windows x64. The account, storage and network review below was written for 0.9.2579. For current access guidance, see [permissions and view-only access](https://worre.dev/docs/#permissions-and-view-only-access). I wrote it for the developer and IT reviewer deciding whether to try Worre on an existing Azure DevOps Services release. It describes the installer and release code. It isn't an independent security audit.
 
 Developers always use Worre free. Company management and governance are planned paid features. You can compare an existing release without starting, approving or cancelling a run.
 
