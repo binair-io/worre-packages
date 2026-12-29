@@ -81,7 +81,9 @@ For example, a pipeline might pause for manual validation before a separate job 
 
 ## Compare one run
 
-If the Environment records the job you care about, [check sign-in permissions](README.md#will-it-work-on-my-project) first. If your organisation allows it, [install Worre on Windows](https://worre.dev/download/windows). Pick the same project, Environment and pipeline. Compare the latest recorded run and its status with Azure DevOps. A newer build can exist without having reached that Environment.
+If the Environment records the job you care about, [check sign-in permissions](README.md#will-it-work-on-my-project) first. If your organisation allows it, [install Worre on Windows](https://worre.dev/download/windows). Pick the same project, Environment and pipeline. Compare the latest recorded run and its status with Azure DevOps. A newer build can exist without having reached that Environment. To compare an older deployment in Worre Desktop, open the Environment cell’s tooltip, choose **View deployment history**, and click the build number. Check that Azure DevOps opens the run you picked.
+
+On Ubuntu 24.04 or Debian 12 (x64), [install the Worre CLI](https://worre.dev/docs/cli/#install-on-ubuntu-or-debian). Run `worre-cli` to connect your project and compare the current deployment. The history walkthrough above uses the Windows desktop app.
 
 If the history is empty, check the project, your access and the job’s target first. A regular `job:` inside a stage called Production doesn’t create a deployment record by itself. If two jobs share a pipeline and Environment, [check the job history](stage-history.md) before relying on a single dashboard cell.
 
