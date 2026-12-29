@@ -1,6 +1,6 @@
 # Before you connect a work project
 
-This note covers **Worre Desktop 0.9.2579** on Windows x64. I wrote it for the developer and IT reviewer deciding whether to try Worre on an existing Azure DevOps Services release. It describes the installer and release code. It isn't an independent security audit.
+The installer check below covers **Worre Desktop 0.9.3129** on Windows x64. The account, storage and network review below was written for 0.9.2579. For current access guidance, see [permissions and view-only access](https://worre.dev/docs/). I wrote it for the developer and IT reviewer deciding whether to try Worre on an existing Azure DevOps Services release. It describes the installer and release code. It isn't an independent security audit.
 
 Developers always use Worre free. Company management and governance are planned paid features. You can compare an existing release without starting, approving or cancelling a run.
 
@@ -8,17 +8,17 @@ Developers always use Worre free. Company management and governance are planned 
 
 The [Windows download](https://worre.dev/download/windows) includes the desktop app and CLI. Setup installs under the current Windows account, normally in `%LOCALAPPDATA%\Programs\Worre`, and can add that folder to the user's `PATH`. Check your organisation's software policy and the [preview terms](https://worre.dev/terms.html) first.
 
-If you already have the installer, you can check it without running it. Open PowerShell in the folder containing `worre-setup.exe`. These checks apply **only to version 0.9.2579**. The download link may point to a later release.
+If you already have the installer, you can check it without running it. Open PowerShell in the folder containing `worre-setup.exe`. These checks apply **only to version 0.9.3129**. The download link may point to a later release.
 
 ```powershell
 & {
     $ErrorActionPreference = 'Stop'
     $file = Get-Item -LiteralPath '.\worre-setup.exe'
     $version = $file.VersionInfo.ProductVersion.Trim()
-    if ($version -ne '0.9.2579') {
+    if ($version -ne '0.9.3129') {
         throw "Found version $version. Get the checks for that release before proceeding."
     }
-    $expected = '31787298D65B6A2810BD2ECCE77BA1D3A3DA1273233EAB45F1CC33288CC09450'
+    $expected = '980C47E4CF75532EE99DCA903BECEDEAB4E9B8194AEA5F1625031EBE7212CD2C'
     $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
     if ($hash -ne $expected) { throw 'Installer hash mismatch. Stop here.' }
     $signature = Get-AuthenticodeSignature -LiteralPath $file.FullName
