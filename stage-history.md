@@ -87,7 +87,7 @@ If Apply later fails on run 42, its row will show **LastFinished 42**, **Result 
 
 On Azure DevOps Services, open **Pipelines > Environments**, choose an environment used by your YAML deployment jobs, then open **Deployments**. Pick one deployment job in a specific pipeline and stage. Have one person find its last successful deployment in the portal and the other use the report.
 
-On Windows, follow the [Worre CLI setup](https://worre.dev/docs/cli/) if your organisation allows it. Keep the function above in the same PowerShell session. Replace the example organisation, project and numeric Environment ID below. The command only reads deployment history. It won't start or approve a release.
+Follow the [Worre CLI setup for Windows, Ubuntu 24.04 LTS or Debian 12](https://worre.dev/docs/cli/) if your organisation allows it. The example below uses PowerShell 7 on all three platforms. Keep the function above in the same PowerShell session. Replace the example organisation, project and numeric Environment ID below. The command only reads deployment history. It won't start or approve a release.
 
 ```powershell
 $json = worre-cli deployments my-org 'My Project' 42
