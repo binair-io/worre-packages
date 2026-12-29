@@ -24,7 +24,8 @@ body:
       label: What happened?
       options:
         - I have not tried it yet
-        - Setup or sign-in stopped me
+        - Installation stopped me before Worre opened
+        - Worre opened but setup or sign-in stopped me
         - I couldn't find the pipeline or environment
         - The build and approval status matched Azure DevOps
         - The build matched and there was no approval to check
@@ -45,7 +46,7 @@ body:
     id: detail
     attributes:
       label: Anything I can help with?
-      description: One sentence is enough. Keep work details private.
+      description: If setup stopped you, mention your OS, desktop or CLI, and which step failed. One sentence is enough.
       placeholder: The environment cell said Done. The deployment job for that run failed.
   - type: input
     id: team
