@@ -14,7 +14,7 @@ On Azure DevOps Services, open **Pipelines > Environments**. Pick an environment
 
 **Check what the job does.** Open the run and look at the steps under `deployment:`. If that job only records an approval and a separate job ships the app, the Environment record alone can’t tell you which version is live. Check the deployment step and the running version before using that build number for a handover.
 
-Worre runs on Windows 10 and 11 x64. Classic releases and Azure DevOps Server aren’t supported. Choose **Try sample data** for an offline look without signing in.
+Worre Desktop runs on Windows 10 and 11 x64. For a terminal view on Ubuntu 24.04 or Debian 12 (x64), [install the Worre CLI](https://worre.dev/docs/cli/#install-on-ubuntu-or-debian) and run `worre-cli` to connect your project. Use `worre-cli --sample` for the offline demo. Classic releases and Azure DevOps Server aren’t supported. On Windows, choose **Try sample data** for an offline look without signing in.
 
 **Do I need Windows admin rights?** The [Windows installer](https://worre.dev/download/windows) runs under your account and installs to `%LOCALAPPDATA%\Programs\Worre` by default. It doesn’t request administrator rights. On a managed laptop, check that your organisation allows the installation. If it’s blocked, you can [watch the sample release](https://worre.dev/#overview) in your browser.
 
