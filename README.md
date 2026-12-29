@@ -1,6 +1,6 @@
 # Worre packages
 
-[Watch the demo](https://worre.dev/#overview) · [Get the latest Windows installer](https://worre.dev/download/windows) · [Setup guide](https://worre.dev/docs/)
+[Watch the demo](https://worre.dev/#overview) · [Windows installer](https://worre.dev/download/windows) · [Ubuntu and Debian CLI](https://worre.dev/docs/cli/#install-on-ubuntu-or-debian) · [Setup guide](https://worre.dev/docs/)
 
 I built Worre because I kept opening Azure DevOps runs to answer two questions. Which build reached production? Is the build waiting for approval still the one in staging?
 
