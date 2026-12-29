@@ -8,7 +8,7 @@ Worre shows the recorded deployments and pending approvals in one Windows dashbo
 
 ## Will it work on my project?
 
-On Azure DevOps Services, open **Pipelines > Environments**. Pick an environment and open **Deployments**. Look for a successful deployment from your pipeline. Worre uses records from YAML deployment jobs that target Environments. A stage name alone won’t create one.
+On Azure DevOps Services, open **Pipelines > Environments**. Pick an environment and open **Deployments**. Pick a recorded deployment from your pipeline. A failed first deployment works for this check too. Compare its run number and result in Worre. Worre uses records from YAML deployment jobs that target Environments. A stage name alone won’t create one.
 
 [Is this the job that shipped the change?](deployment-check.md) Compare an AKS rollout, a Terraform plan and an approval-only job before installing anything.
 
@@ -41,6 +41,8 @@ Before connecting a work project, check that your team allows local storage of t
 </details>
 
 ## Check one release with a teammate
+
+[Set up a view-only workspace](https://worre.dev/docs/#permissions-and-view-only-access) if you want to test with a Reader account.
 
 [Need IT approval first?](team-review.md) Check the Windows installer signature, account permissions, local data and update behaviour before connecting a work project.
 
