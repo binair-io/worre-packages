@@ -31,6 +31,10 @@ body:
         - The build matched and there was no approval to check
         - The build matched but the deployment result looked different
         - The build or approval status looked different
+        - Deployment history opened the Azure DevOps run I expected
+        - Deployment history opened a different run
+        - The builds shown at a past time matched Azure DevOps
+        - The builds shown at a past time differed from Azure DevOps
         - I tried something else
     validations:
       required: true
