@@ -18,7 +18,7 @@ You can check with a release you already ran. You don’t need to install Worre,
 
 ## Did Terraform Apply run?
 
-Suppose run 41 applied a change. Run 42 finished Plan successfully in the same Environment. Worre Desktop 0.9.2579 can show **42 Done** whether run 42 stopped after Plan or went on to complete Apply. I reproduced both cases with sample deployment records.
+Suppose run 41 applied a change. Run 42 finished Plan successfully in the same Environment. In Worre Desktop, hover over the Environment cell and check which deployment jobs Azure recorded for run 42. A successful Plan on its own tells you nothing about whether Apply ran.
 
 Open run 42 and check the Apply job and its steps. If it never started, check the last successful Apply separately. A failed Apply can leave partial changes. Even a successful Apply can report no changes.
 
