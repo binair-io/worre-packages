@@ -10,6 +10,8 @@ Worre shows the recorded deployments and pending approvals in one Windows dashbo
 
 **GitHub Actions on Windows.** Pick one GitHub.com repository with a recorded Environment deployment. Follow the [GitHub setup guide](https://worre.dev/docs/guides/github-actions/), then compare the staging or production cell with that deployment in GitHub. Did the release and result match? [Share your result or where setup stopped](https://github.com/binair-io/worre-packages/issues/new?template=release-check.yml), or reply privately where we spoke. The Linux CLI supports Azure DevOps Services.
 
+**Try GitHub with sample data first.** Load binair-io/worre-github-environment-samples and select the staging environment. Commit a419b98 has both a [successful staging job](https://github.com/binair-io/worre-github-environment-samples/actions/runs/52797408144/job/163425988788) and a [failed staging job](https://github.com/binair-io/worre-github-environment-samples/actions/runs/52798648514/job/163431645750). Compare the results in deployment history. Both runs already exist.
+
 On Azure DevOps Services, open **Pipelines > Environments**. Pick an environment and open **Deployments**. Pick a recorded deployment from your pipeline. A failed first deployment works for this check too. Compare its run number and result in Worre. Worre uses records from YAML deployment jobs that target Environments. A stage name alone won’t create one.
 
 [Is this the job that shipped the change?](deployment-check.md) Compare an AKS rollout, a Terraform plan and an approval-only job before installing anything.
