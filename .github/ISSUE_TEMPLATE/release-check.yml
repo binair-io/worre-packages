@@ -1,5 +1,5 @@
 name: Worre release check
-description: Tell me what matched in Azure DevOps or where you got stuck.
+description: Tell me what matched in Azure DevOps or GitHub Actions or where you got stuck.
 title: "Worre release check"
 body:
   - type: markdown
@@ -16,6 +16,9 @@ body:
         - I tried sample data or a lab
         - I used Worre on a real Azure DevOps Services project for the first time
         - I used Worre again on a real Azure DevOps Services project
+        - I plan to check a real GitHub deployment
+        - I used Worre on a real GitHub repository for the first time
+        - I used Worre again on a real GitHub repository
     validations:
       required: true
   - type: dropdown
@@ -35,6 +38,8 @@ body:
         - Deployment history opened a different run
         - The builds shown at a past time matched Azure DevOps
         - The builds shown at a past time differed from Azure DevOps
+        - The deployment shown in Worre matched GitHub
+        - The deployment shown in Worre differed from GitHub
         - I tried something else
     validations:
       required: true
@@ -42,9 +47,10 @@ body:
     id: pipeline
     attributes:
       label: What does your pipeline use? (optional)
-      description: If you can, check the YAML for a deployment job with an environment before choosing.
+      description: Choose the setup used for the deployment you checked.
       options:
         - Azure DevOps Services with YAML deployment jobs targeting Environments
+        - GitHub Actions with GitHub Environment deployment records
         - A different setup
         - I'm not sure
   - type: input
